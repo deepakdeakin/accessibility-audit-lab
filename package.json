@@ -1,0 +1,29 @@
+{
+  "name": "accessibility-audit-lab",
+  "version": "1.0.0",
+  "description": "Automated WCAG 2.2 AA auditing with axe-core and Playwright: annotated violation screenshots, a published report, and hand-written checks for what automation misses.",
+  "directories": {
+    "doc": "docs",
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "playwright test",
+    "test:desktop": "playwright test --project=desktop",
+    "report:build": "node scripts/build-report.mjs",
+    "report": "npm run test && npm run report:build",
+    "serve": "node scripts/serve.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "commonjs",
+  "devDependencies": {
+    "@axe-core/playwright": "^4.13.0",
+    "@playwright/test": "^1.62.1",
+    "@types/node": "^26.2.0",
+    "axe-core": "^4.13.0",
+    "typescript": "^7.0.2"
+  },
+  "private": false
+}

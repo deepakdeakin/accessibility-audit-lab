@@ -1,0 +1,225 @@
+<!doctype html>
+<!--
+  The remediated build.
+
+  Same layout, same copy, same visual weight as inaccessible.html — every
+  change here is structural or contrast-level. Comments name the criterion each
+  fix satisfies, so the two files read as a before-and-after checklist.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lodge a claim — Meridian Claims</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-build="accessible">
+
+  <!-- FIX 2.4.1: a keyboard user can jump past the header. -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="masthead">
+    <div class="masthead__inner">
+      <div class="brand">
+        <span class="brand__mark">
+          <!-- FIX 1.1.1: the mark is decorative beside the visible brand name,
+               so it is hidden from assistive technology rather than given a
+               redundant description. -->
+          <img src="shield.svg" width="20" height="20" alt="" aria-hidden="true">
+        </span>
+        <div>
+          <!-- FIX 1.3.1 / 2.4.6: a real h1 names the page. -->
+          <h1 class="brand__name">Meridian Claims</h1>
+          <p class="brand__tagline">Property &amp; contents</p>
+        </div>
+      </div>
+      <div class="masthead__meta">
+        Claim <strong>CLM-48120</strong><br>
+        <!-- FIX 1.4.3: 4.6:1 against the surface. -->
+        <span style="color: var(--ink-secondary)">Draft saved 4 minutes ago</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- FIX 1.3.1: real landmarks, so assistive technology can navigate by region. -->
+  <main class="page" id="main">
+
+    <!-- FIX 1.3.1 / 4.1.2: the step indicator is a list inside a labelled nav,
+         and the current step is announced, not just tinted. -->
+    <nav aria-label="Claim progress">
+      <ol class="steps">
+        <li class="steps__item"><span class="steps__num" aria-hidden="true">1</span>Policy</li>
+        <li class="steps__item" aria-current="step">
+          <span class="steps__num" aria-hidden="true">2</span>Damage details
+          <span class="visually-hidden">(current step)</span>
+        </li>
+        <li class="steps__item"><span class="steps__num" aria-hidden="true">3</span>Evidence</li>
+        <li class="steps__item"><span class="steps__num" aria-hidden="true">4</span>Review</li>
+      </ol>
+    </nav>
+
+    <section class="card" aria-labelledby="damage-heading">
+      <!-- FIX 1.3.1: heading levels descend by one. -->
+      <h2 class="card__title" id="damage-heading">Damage details</h2>
+      <p class="card__intro">Tell us what happened so an assessor can be allocated.</p>
+
+      <div class="field-grid">
+        <!-- FIX 1.3.1 / 3.3.2 / 4.1.2: every control has a persistent label. -->
+        <div class="field">
+          <label class="field__label" for="policy">Policy number</label>
+          <input class="field__control" id="policy" name="policy" type="text"
+                 autocomplete="off">
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="loss-date">Date of loss</label>
+          <input class="field__control" id="loss-date" name="loss-date" type="date">
+        </div>
+
+        <div class="field field--full">
+          <label class="field__label" for="damage-type">Damage type</label>
+          <select class="field__control" id="damage-type" name="damage-type">
+            <option value="">Select a damage type</option>
+            <option>Storm</option>
+            <option>Fire</option>
+            <option>Water — burst pipe</option>
+            <option>Impact</option>
+          </select>
+        </div>
+
+        <div class="field field--full">
+          <label class="field__label" for="description">Describe the damage</label>
+          <span class="field__hint" id="description-hint">
+            Include the rooms affected and anything made unusable.
+          </span>
+          <textarea class="field__control" id="description" name="description"
+                    aria-describedby="description-hint"></textarea>
+        </div>
+
+        <!-- FIX 1.4.1 / 3.3.1: the error is text and an icon as well as colour,
+             tied to the input by aria-describedby and flagged aria-invalid. -->
+        <div class="field field--invalid">
+          <label class="field__label" for="value">Estimated value</label>
+          <input class="field__control" id="value" name="value" type="text"
+                 value="not sure" aria-invalid="true" aria-describedby="value-error">
+          <p class="field__error" id="value-error">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
+                 stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16h.01"/>
+            </svg>
+            Enter an estimated amount in dollars, or 0 if unknown.
+          </p>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="phone">Best contact number</label>
+          <!-- FIX 2.4.7: the shared focus-visible style applies; nothing
+               removes the outline. -->
+          <input class="field__control" id="phone" name="phone" type="tel"
+                 autocomplete="tel">
+        </div>
+      </div>
+
+      <!-- FIX 1.3.1: the question is the legend, so it is announced with each
+           option rather than being a floating heading. -->
+      <fieldset style="margin-top:22px">
+        <legend>Was the property occupied?</legend>
+        <div class="choice-row">
+          <span class="choice">
+            <input type="radio" name="occupied" id="occ-yes" value="yes">
+            <label for="occ-yes">Yes</label>
+          </span>
+          <span class="choice">
+            <input type="radio" name="occupied" id="occ-no" value="no">
+            <label for="occ-no">No</label>
+          </span>
+          <span class="choice">
+            <input type="radio" name="occupied" id="occ-part" value="partly">
+            <label for="occ-part">Partly</label>
+          </span>
+        </div>
+      </fieldset>
+
+      <h3 class="section-title">Evidence supplied</h3>
+
+      <!-- FIX 1.3.1: a caption and scoped header cells give the table meaning
+           when read a cell at a time. -->
+      <table class="table">
+        <caption>Files attached to claim CLM-48120</caption>
+        <thead>
+          <tr>
+            <th scope="col">File</th>
+            <th scope="col">Type</th>
+            <th scope="col">Size</th>
+            <th scope="col">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Roof damage — north side</th>
+            <td>Photo</td>
+            <td>2.4 MB</td>
+            <td><span class="status status--good">Uploaded</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Assessor report</th>
+            <td>PDF</td>
+            <td>810 KB</td>
+            <td><span class="status status--warning">Processing</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Ceiling water ingress</th>
+            <td>Photo</td>
+            <td>3.1 MB</td>
+            <td><span class="status status--good">Uploaded</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div style="margin-top:16px" class="evidence">
+        <!-- FIX 1.1.1: the thumbnail carries information, so it is described. -->
+        <img class="evidence__thumb" src="thumb.svg"
+             alt="Photograph of storm damage to the northern roofline">
+        <div>
+          <div><strong>roof-north.jpg</strong></div>
+          <div class="evidence__meta">Uploaded by D. Khatri</div>
+        </div>
+        <!-- FIX 4.1.2: the icon control names its action and its target. -->
+        <button class="icon-button" type="button" style="margin-left:auto">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+               stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/>
+          </svg>
+          <span class="visually-hidden">Remove roof-north.jpg</span>
+        </button>
+      </div>
+
+      <div class="actions">
+        <!-- FIX 2.1.1 / 4.1.2: real buttons — focusable, announced, and
+             operable with Enter and Space at no extra cost. -->
+        <button class="button" type="submit">Continue to evidence</button>
+        <button class="button button--secondary" type="button">Save draft</button>
+        <button class="button button--secondary" type="button">Discard</button>
+      </div>
+    </section>
+  </main>
+
+  <style>
+    /* Visible to assistive technology, not to the eye. Preferred over
+       display:none, which removes the text from the accessibility tree too. */
+    .visually-hidden {
+      position: absolute;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+      border: 0;
+    }
+  </style>
+
+  <script>
+    document.body.setAttribute('data-render-complete', 'true');
+  </script>
+</body>
+</html>

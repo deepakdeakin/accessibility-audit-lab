@@ -1,0 +1,396 @@
+/*
+ * Shared stylesheet for both builds of the claim portal.
+ *
+ * The two pages are meant to look alike. Where the inaccessible build differs
+ * it does so through `.legacy-*` classes defined at the bottom — so the
+ * difference a screen-reader user experiences is enormous while the difference
+ * a sighted user sees is almost nothing. That gap is the point of the repo.
+ */
+:root {
+  color-scheme: light;
+
+  --plane: #f4f5f7;
+  --surface: #ffffff;
+  --surface-sunken: #eef0f3;
+
+  --ink: #14181f;
+  --ink-secondary: #4b5563;
+  --ink-muted: #6b7280;
+
+  --border: #d9dde3;
+  --accent: #1d5fbf;
+  --accent-ink: #ffffff;
+  --accent-soft: #e8f0fc;
+
+  --good: #0f7a34;
+  --warning: #8a5a00;
+  --critical: #b3261e;
+  --critical-soft: #fdecea;
+
+  --radius: 12px;
+  --shadow: 0 1px 2px rgba(20, 24, 31, .06), 0 10px 24px rgba(20, 24, 31, .06);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--plane);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Visible focus, everywhere, by default. */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  padding: 10px 16px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-radius: 8px;
+  z-index: 10;
+}
+
+.skip-link:focus {
+  left: 12px;
+}
+
+/* ---------- Header ---------- */
+
+.masthead {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 28px;
+}
+
+.masthead__inner {
+  max-width: 940px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.brand__mark {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  flex: none;
+}
+
+.brand__name {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -.01em;
+}
+
+.brand__tagline {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+}
+
+.masthead__meta {
+  font-size: 13px;
+  color: var(--ink-secondary);
+  text-align: right;
+}
+
+.masthead__meta strong { color: var(--ink); font-weight: 600; }
+
+/* ---------- Page ---------- */
+
+.page {
+  max-width: 940px;
+  margin: 0 auto;
+  padding: 26px 28px 60px;
+}
+
+.steps {
+  display: flex;
+  gap: 8px;
+  list-style: none;
+  margin: 0 0 22px;
+  padding: 0;
+  flex-wrap: wrap;
+}
+
+.steps__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px 7px 9px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 13px;
+  color: var(--ink-secondary);
+}
+
+.steps__item[aria-current="step"] {
+  background: var(--accent-soft);
+  border-color: #b9d2f4;
+  color: #123f80;
+  font-weight: 600;
+}
+
+.steps__num {
+  display: grid;
+  place-items: center;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: var(--surface-sunken);
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--ink-secondary);
+  flex: none;
+}
+
+.steps__item[aria-current="step"] .steps__num {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 24px;
+  margin-bottom: 18px;
+}
+
+.card__title {
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 650;
+  letter-spacing: -.01em;
+}
+
+.card__intro {
+  margin: 0 0 20px;
+  color: var(--ink-secondary);
+  font-size: 14px;
+}
+
+.section-title {
+  margin: 24px 0 12px;
+  font-size: 14px;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: var(--ink-muted);
+}
+
+/* ---------- Form ---------- */
+
+.field-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field--full { grid-column: 1 / -1; }
+
+.field__label {
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.field__hint {
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+}
+
+.field__control {
+  font: inherit;
+  font-size: 14.5px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  width: 100%;
+}
+
+textarea.field__control { min-height: 92px; resize: vertical; }
+
+.field__error {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--critical);
+}
+
+.field--invalid .field__control {
+  border-color: var(--critical);
+  background: var(--critical-soft);
+}
+
+fieldset {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px 16px;
+  margin: 0;
+}
+
+legend { font-size: 13.5px; font-weight: 650; padding: 0 6px; }
+
+.choice-row { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 6px; }
+.choice { display: flex; align-items: center; gap: 7px; font-size: 14px; }
+
+/* ---------- Table ---------- */
+
+.table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+
+.table caption {
+  text-align: left;
+  font-size: 13px;
+  color: var(--ink-secondary);
+  padding-bottom: 8px;
+}
+
+.table th, .table td {
+  text-align: left;
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.table thead th {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--ink-muted);
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 12.5px;
+}
+
+.status--good { color: var(--good); }
+.status--warning { color: var(--warning); }
+
+/* ---------- Actions ---------- */
+
+.actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-top: 22px;
+  flex-wrap: wrap;
+}
+
+.button {
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  padding: 11px 20px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.button--secondary {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--border);
+}
+
+.icon-button {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-secondary);
+  cursor: pointer;
+}
+
+.evidence {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-sunken);
+}
+
+.evidence__thumb {
+  width: 64px;
+  height: 48px;
+  border-radius: 6px;
+  object-fit: cover;
+  flex: none;
+}
+
+.evidence__meta { font-size: 13px; color: var(--ink-secondary); }
+
+@media (max-width: 720px) {
+  .field-grid { grid-template-columns: minmax(0, 1fr); }
+  .masthead__inner { flex-direction: column; align-items: flex-start; }
+}
+
+/* ------------------------------------------------------------------------
+ * Legacy build only.
+ *
+ * Each rule below reproduces a real, common accessibility defect while
+ * keeping the page looking almost unchanged.
+ * ---------------------------------------------------------------------- */
+
+/* Contrast of 2.3:1 — passes a designer's eye, fails WCAG 1.4.3. */
+.legacy-muted { color: #a8adb5; }
+
+/* Focus styling removed outright: keyboard users lose their place entirely. */
+.legacy-nofocus:focus,
+.legacy-nofocus:focus-visible { outline: none; }
+
+/* A div dressed as a button: not focusable, not announced, no key handling. */
+.legacy-fake-button {
+  display: inline-block;
+  font-size: 14.5px;
+  font-weight: 600;
+  padding: 11px 20px;
+  border-radius: 9px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  cursor: pointer;
+  user-select: none;
+}
+
+/* Error state signalled by colour alone — no icon, no text, no aria. */
+.legacy-error-colour-only { border-color: var(--critical); background: var(--critical-soft); }
